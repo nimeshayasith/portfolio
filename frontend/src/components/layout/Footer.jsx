@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: 'Experience',     to: '/experience' },
   { label: 'Certifications', to: '/certifications' },
   { label: 'Gallery',        to: '/gallery' },
-  { label: 'Blog',           href: 'https://medium.com/@nimeshayasith', external: true },
+  { label: 'Blog',           to: '/blogs' },
   { label: 'Contact',        href: '#contact' },
 ];
 

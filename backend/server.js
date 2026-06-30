@@ -19,13 +19,15 @@ app.use(express.json({ limit: '10mb' }));
 app.use(morgan('dev'));
 
 // Routes
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/categories', require('./routes/categories'));
-app.use('/api/subcategories', require('./routes/subCategories'));
-app.use('/api/projects', require('./routes/projects'));
-app.use('/api/experiences', require('./routes/experiences'));
+app.use('/api/auth',           require('./routes/auth'));
+app.use('/api/categories',     require('./routes/categories'));
+app.use('/api/subcategories',  require('./routes/subCategories'));
+app.use('/api/projects',       require('./routes/projects'));
+app.use('/api/experiences',    require('./routes/experiences'));
 app.use('/api/certifications', require('./routes/certifications'));
-app.use('/api/gallery', require('./routes/gallery'));
+app.use('/api/gallery',        require('./routes/gallery'));
+app.use('/api/freelance',      require('./routes/freelance'));
+app.use('/api/medium',         require('./routes/medium'));
 
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));

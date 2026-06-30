@@ -4,13 +4,13 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ExternalLink, Download } from 'lucide-react';
 
 const NAV_LINKS = [
-  { label: 'About',          href: '#about',                                type: 'hash' },
-  { label: 'Skills',         href: '#skills',                               type: 'hash' },
+  { label: 'About',          href: '/about',                                type: 'page' },
+  { label: 'Business Work',  href: '/freelance',                            type: 'page' },
   { label: 'Projects',       href: '/projects',                             type: 'page' },
   { label: 'Experience',     href: '/experience',                           type: 'page' },
   { label: 'Certifications', href: '/certifications',                       type: 'page' },
   { label: 'Gallery',        href: '/gallery',                              type: 'page' },
-  { label: 'Blog',           href: 'https://medium.com/@nimeshayasith',     type: 'external' },
+  { label: 'Blog',           href: '/blogs',                                type: 'page' },
   { label: 'Contact',        href: '#contact',                              type: 'hash' },
 ];
 

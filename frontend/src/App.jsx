@@ -4,11 +4,14 @@ import { lazy, Suspense } from 'react';
 
 // Public pages
 const Home = lazy(() => import('./pages/Home'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
 const CertificationsPage = lazy(() => import('./pages/CertificationsPage'));
 const GalleryPage = lazy(() => import('./pages/GalleryPage'));
+const FreelancePage = lazy(() => import('./pages/FreelancePage'));
+const BlogsPage = lazy(() => import('./pages/BlogsPage'));
 
 // Admin pages
 const AdminLogin = lazy(() => import('./pages/admin/AdminLogin'));
@@ -43,11 +46,14 @@ export default function App() {
         <Routes>
           {/* Public */}
           <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/projects/:id" element={<ProjectDetailPage />} />
           <Route path="/experience" element={<ExperiencePage />} />
           <Route path="/certifications" element={<CertificationsPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
+          <Route path="/freelance" element={<FreelancePage />} />
+          <Route path="/blogs" element={<BlogsPage />} />
 
           {/* Admin */}
           <Route path="/admin/login" element={<AdminLogin />} />

@@ -83,9 +83,28 @@ export const galleryApi = {
   }),
 };
 
+export const freelanceApi = {
+  getAll: (params) => api.get('/freelance', { params }),
+  getOne: (id)     => api.get(`/freelance/${id}`),
+  create: (data)   => api.post('/freelance', data),
+  update: (id, data) => api.put(`/freelance/${id}`, data),
+  delete: (id)     => api.delete(`/freelance/${id}`),
+  uploadImage: (formData) => api.post('/freelance/upload/image', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
+  addScreenshot: (id, formData) => api.post(`/freelance/${id}/screenshots`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
+  deleteScreenshot: (id, screenshotId) => api.delete(`/freelance/${id}/screenshots/${screenshotId}`),
+};
+
 export const authApi = {
   login: (data) => api.post('/auth/login', data),
   me: () => api.get('/auth/me'),
+};
+
+export const mediumApi = {
+  getPosts: () => api.get('/medium/posts'),
 };
 
 export default api;
