@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Github, ExternalLink, ArrowLeft, Calendar, Tag, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Github, ExternalLink, ArrowLeft, Calendar, Tag, ChevronLeft, ChevronRight, X, FileText } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import GlassCard from '../components/ui/GlassCard';
@@ -14,12 +16,20 @@ export default function ProjectDetailPage() {
   const [loading, setLoading] = useState(true);
   const [lightbox, setLightbox] = useState(null); // index
   const [relatedProjects, setRelatedProjects] = useState([]);
+  const [readmeContent, setReadmeContent] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
     projectsApi.getOne(id)
       .then(res => {
         setProject(res.project);
+        // Fetch README if available
+        if (res.project?.readme?.url) {
+          fetch(res.project.readme.url)
+            .then(r => r.text())
+            .then(text => setReadmeContent(text))
+            .catch(() => setReadmeContent(''));
+        }
         // Fetch related from same category
         return projectsApi.getAll({ limit: 4 });
       })
@@ -157,6 +167,62 @@ export default function ProjectDetailPage() {
                     </div>
                   ))}
                 </div>
+              </motion.div>
+            )}
+
+            {/* README Markdown */}
+            {readmeContent && (
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4 }}>
+                <GlassCard className="p-6 md:p-8" hover={false}>
+                  <h2 className="font-heading font-bold text-white text-xl mb-6 flex items-center gap-2">
+                    <FileText className="w-5 h-5 text-accent-400" />
+                    README
+                  </h2>
+                  <div className="prose-readme">
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      components={{
+                        h1: ({node, ...props}) => <h1 className="text-2xl font-heading font-black text-white mt-6 mb-3 pb-2" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }} {...props} />,
+                        h2: ({node, ...props}) => <h2 className="text-xl font-heading font-bold text-white mt-6 mb-3 pb-2" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }} {...props} />,
+                        h3: ({node, ...props}) => <h3 className="text-lg font-heading font-bold text-white mt-4 mb-2" {...props} />,
+                        h4: ({node, ...props}) => <h4 className="text-base font-heading font-semibold text-slate-200 mt-4 mb-2" {...props} />,
+                        p: ({node, ...props}) => <p className="text-slate-400 leading-relaxed mb-4" style={{ fontFamily: 'Inter, sans-serif' }} {...props} />,
+                        a: ({node, ...props}) => <a className="text-accent-400 hover:text-accent-300 underline underline-offset-2 transition-colors" target="_blank" rel="noreferrer" {...props} />,
+                        ul: ({node, ...props}) => <ul className="list-disc list-inside space-y-1.5 mb-4 text-slate-400 pl-2" style={{ fontFamily: 'Inter, sans-serif' }} {...props} />,
+                        ol: ({node, ...props}) => <ol className="list-decimal list-inside space-y-1.5 mb-4 text-slate-400 pl-2" style={{ fontFamily: 'Inter, sans-serif' }} {...props} />,
+                        li: ({node, ...props}) => <li className="leading-relaxed" {...props} />,
+                        blockquote: ({node, ...props}) => (
+                          <blockquote className="my-4 pl-4 italic text-slate-500" style={{ borderLeft: '3px solid rgba(206,254,8,0.4)' }} {...props} />
+                        ),
+                        code: ({node, inline, className, children, ...props}) =>
+                          inline ? (
+                            <code className="px-1.5 py-0.5 rounded text-xs font-mono text-accent-300" style={{ background: 'rgba(206,254,8,0.08)', border: '1px solid rgba(206,254,8,0.15)' }} {...props}>{children}</code>
+                          ) : (
+                            <code className="block" {...props}>{children}</code>
+                          ),
+                        pre: ({node, ...props}) => (
+                          <pre className="my-4 p-4 rounded-xl overflow-x-auto text-sm font-mono text-slate-300" style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.06)' }} {...props} />
+                        ),
+                        table: ({node, ...props}) => (
+                          <div className="overflow-x-auto my-4">
+                            <table className="w-full text-sm text-slate-400" style={{ borderCollapse: 'collapse' }} {...props} />
+                          </div>
+                        ),
+                        thead: ({node, ...props}) => <thead style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }} {...props} />,
+                        th: ({node, ...props}) => <th className="px-4 py-2 text-left text-slate-300 font-semibold" {...props} />,
+                        td: ({node, ...props}) => <td className="px-4 py-2" style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }} {...props} />,
+                        hr: ({node, ...props}) => <hr className="my-6" style={{ borderColor: 'rgba(255,255,255,0.08)' }} {...props} />,
+                        strong: ({node, ...props}) => <strong className="text-slate-200 font-semibold" {...props} />,
+                        em: ({node, ...props}) => <em className="text-slate-300 italic" {...props} />,
+                        img: ({node, alt, src, ...props}) => (
+                          <img src={src} alt={alt} className="rounded-xl my-4 max-w-full" style={{ border: '1px solid rgba(255,255,255,0.06)' }} loading="lazy" {...props} />
+                        ),
+                      }}
+                    >
+                      {readmeContent}
+                    </ReactMarkdown>
+                  </div>
+                </GlassCard>
               </motion.div>
             )}
 

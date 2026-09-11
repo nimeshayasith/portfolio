@@ -36,6 +36,10 @@ export const projectsApi = {
     headers: { 'Content-Type': 'multipart/form-data' },
   }),
   deleteScreenshot: (id, screenshotId) => api.delete(`/projects/${id}/screenshots/${screenshotId}`),
+  uploadReadme: (id, formData) => api.post(`/projects/${id}/readme`, formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
+  deleteReadme: (id) => api.delete(`/projects/${id}/readme`),
 };
 
 export const categoriesApi = {
@@ -79,6 +83,20 @@ export const galleryApi = {
   update: (id, data) => api.put(`/gallery/${id}`, data),
   delete: (id) => api.delete(`/gallery/${id}`),
   uploadImage: (formData) => api.post('/gallery/upload/image', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
+};
+
+export const libraryApi = {
+  getAll:  (params) => api.get('/library', { params }),
+  getOne:  (id)     => api.get(`/library/${id}`),
+  create:  (data)   => api.post('/library', data),
+  update:  (id, data) => api.put(`/library/${id}`, data),
+  delete:  (id)     => api.delete(`/library/${id}`),
+  uploadDocument: (formData) => api.post('/library/upload/document', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  }),
+  uploadThumbnail: (formData) => api.post('/library/upload/thumbnail', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
   }),
 };

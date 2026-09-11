@@ -10,51 +10,21 @@ import { experiencesApi } from '../../services/api';
 const EDUCATION_DATA = [
   {
     _id: 'edu-1',
-    year: '2021 — Present',
-    title: 'BSc. Engineering Hons',
-    org: 'University of Moratuwa',
+    year: '2004 – 2015',
+    title: 'Primary & Ordinary Level',
+    org: 'K/Aluthgama National School, Aluthgama',
   },
   {
     _id: 'edu-2',
-    year: '2017 — 2020',
-    title: 'GCE Advanced Level',
-    org: 'Rahula College Matara',
+    year: '2015 – 2018',
+    title: 'G.C.E. Advanced Level',
+    org: 'K/Kalutara Vidyalaya, Kalutara',
   },
   {
     _id: 'edu-3',
-    year: '2015 — 2017',
-    title: 'GCE Ordinary Level',
-    org: 'Rahula College Matara',
-  },
-  {
-    _id: 'edu-4',
-    year: '2020 — 2021',
-    title: 'Cloud Fundamentals',
-    org: 'AWS Training & Cert.',
-  },
-  {
-    _id: 'edu-5',
-    year: '2022 — 2023',
-    title: 'DevOps Foundations',
-    org: 'Linux Foundation',
-  },
-  {
-    _id: 'edu-6',
-    year: '2023',
-    title: 'ML Engineering',
-    org: 'Coursera / DeepLearning',
-  },
-  {
-    _id: 'edu-7',
-    year: '2023 — 2024',
-    title: 'Security Fundamentals',
-    org: 'CompTIA / InfoSec',
-  },
-  {
-    _id: 'edu-8',
-    year: '2024',
-    title: 'Kubernetes Admin',
-    org: 'CNCF Certified',
+    year: '2021 – 2026',
+    title: 'BSc. Engineering (Computer) Hons',
+    org: 'Faculty of Engineering, University of Ruhuna',
   },
 ];
 
@@ -87,25 +57,55 @@ function TimelineGrid({ items, color }) {
         .cp-tl-cell.r2-c3 { border-bottom: 2px dotted #555; border-right: 2px dotted #555; }
         .cp-tl-cell.r2-c4 { border-top: 2px dotted #555; }
 
-        /* ── Corner circle dot ── */
+        /* ── Corner circle dot (Premium CSS Pulse) ── */
         .cp-tl-cell::before {
           content: '';
           position: absolute;
-          width: 18px;
-          height: 18px;
+          width: 14px;
+          height: 14px;
           border-radius: 50%;
-          background: #111;
-          border: 2px dotted #555;
+          background: #cefe08;
           z-index: 2;
+          box-shadow: 0 0 0 0 rgba(206, 254, 8, 0.7);
+          animation: tlPulse 2s infinite;
         }
-        .cp-tl-cell.r1-c1::before { top: -10px; left: 5%; }
-        .cp-tl-cell.r1-c2::before { bottom: -10px; left: -10px; }
-        .cp-tl-cell.r1-c3::before { bottom: -10px; left: 0; }
-        .cp-tl-cell.r1-c4::before { bottom: -10px; left: -10px; }
-        .cp-tl-cell.r2-c1::before { bottom: -10px; left: 5%; }
-        .cp-tl-cell.r2-c2::before { bottom: -10px; left: -10px; }
-        .cp-tl-cell.r2-c3::before { bottom: -10px; left: 0; }
-        .cp-tl-cell.r2-c4::before { top: -10px; left: -10px; }
+
+        /* Create a subtle ring around the pulsing dot */
+        .cp-tl-cell::after {
+          content: '';
+          position: absolute;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          border: 2px solid rgba(206, 254, 8, 0.3);
+          z-index: 1;
+        }
+
+        @keyframes tlPulse {
+          0% { box-shadow: 0 0 0 0 rgba(206, 254, 8, 0.7); }
+          70% { box-shadow: 0 0 0 12px rgba(206, 254, 8, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(206, 254, 8, 0); }
+        }
+
+        /* Positioning the dot */
+        .cp-tl-cell.r1-c1::before { top: -8px; left: 5%; }
+        .cp-tl-cell.r1-c2::before { bottom: -8px; left: -8px; }
+        .cp-tl-cell.r1-c3::before { bottom: -8px; left: -2px; }
+        .cp-tl-cell.r1-c4::before { bottom: -8px; left: -8px; }
+        .cp-tl-cell.r2-c1::before { bottom: -8px; left: 5%; }
+        .cp-tl-cell.r2-c2::before { bottom: -8px; left: -8px; }
+        .cp-tl-cell.r2-c3::before { bottom: -8px; left: -2px; }
+        .cp-tl-cell.r2-c4::before { top: -8px; left: -8px; }
+
+        /* Positioning the outer ring (shifted by -5px relative to the 14px dot to center it: (24-14)/2 = 5 ) */
+        .cp-tl-cell.r1-c1::after { top: -13px; left: calc(5% - 5px); }
+        .cp-tl-cell.r1-c2::after { bottom: -13px; left: -13px; }
+        .cp-tl-cell.r1-c3::after { bottom: -13px; left: -7px; }
+        .cp-tl-cell.r1-c4::after { bottom: -13px; left: -13px; }
+        .cp-tl-cell.r2-c1::after { bottom: -13px; left: calc(5% - 5px); }
+        .cp-tl-cell.r2-c2::after { bottom: -13px; left: -13px; }
+        .cp-tl-cell.r2-c3::after { bottom: -13px; left: -7px; }
+        .cp-tl-cell.r2-c4::after { top: -13px; left: -13px; }
 
         @media (max-width: 640px) {
           .cp-tl-row { flex-wrap: wrap !important; }
@@ -148,6 +148,36 @@ function TimelineGrid({ items, color }) {
               }}>
                 {item.org}
               </p>
+
+              {item.modules && (
+                <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  {item.modules.map((mod, idx) => (
+                    <div key={idx} style={{ position: 'relative', paddingLeft: 14 }}>
+                      {/* Custom bullet */}
+                      <div style={{
+                        position: 'absolute', left: 0, top: 6, width: 6, height: 6,
+                        borderRadius: '50%', background: '#cefe08'
+                      }} />
+                      <div style={{
+                        fontSize: 11, color: '#888', fontFamily: 'Inter, sans-serif', marginBottom: 2
+                      }}>
+                        {mod.year}
+                      </div>
+                      <div style={{
+                        fontSize: 13, color: '#fff', fontWeight: 600, fontFamily: 'Inter, sans-serif',
+                        marginBottom: 2
+                      }}>
+                        {mod.name}
+                      </div>
+                      <div style={{
+                        fontSize: 12, color: '#777', fontFamily: 'Inter, sans-serif', lineHeight: 1.4
+                      }}>
+                        {mod.desc}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </motion.div>
           );
         })}
@@ -188,6 +218,35 @@ function TimelineGrid({ items, color }) {
                 }}>
                   {item.org}
                 </p>
+
+                {item.modules && (
+                  <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {item.modules.map((mod, idx) => (
+                      <div key={idx} style={{ position: 'relative', paddingLeft: 14 }}>
+                        <div style={{
+                          position: 'absolute', left: 0, top: 6, width: 6, height: 6,
+                          borderRadius: '50%', background: '#cefe08'
+                        }} />
+                        <div style={{
+                          fontSize: 11, color: '#888', fontFamily: 'Inter, sans-serif', marginBottom: 2
+                        }}>
+                          {mod.year}
+                        </div>
+                        <div style={{
+                          fontSize: 13, color: '#fff', fontWeight: 600, fontFamily: 'Inter, sans-serif',
+                          marginBottom: 2
+                        }}>
+                          {mod.name}
+                        </div>
+                        <div style={{
+                          fontSize: 12, color: '#777', fontFamily: 'Inter, sans-serif', lineHeight: 1.4
+                        }}>
+                          {mod.desc}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </motion.div>
             );
           })}

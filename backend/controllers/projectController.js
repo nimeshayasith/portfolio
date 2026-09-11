@@ -81,3 +81,33 @@ exports.deleteScreenshot = async (req, res) => {
   await project.save();
   res.json({ success: true, message: 'Screenshot deleted' });
 };
+
+exports.uploadReadme = async (req, res) => {
+  if (!req.file) return res.status(400).json({ success: false, message: 'No file uploaded' });
+  const project = await Project.findById(req.params.id);
+  if (!project) return res.status(404).json({ success: false, message: 'Not found' });
+
+  // If there's an existing readme, delete it from Cloudinary first
+  if (project.readme?.publicId) {
+    await cloudinary.uploader.destroy(project.readme.publicId, { resource_type: 'raw' }).catch(() => {});
+  }
+
+  project.readme = {
+    url: req.file.path,
+    publicId: req.file.filename,
+    filename: req.file.originalname,
+  };
+  await project.save();
+  res.json({ success: true, readme: project.readme });
+};
+
+exports.deleteReadme = async (req, res) => {
+  const project = await Project.findById(req.params.id);
+  if (!project) return res.status(404).json({ success: false, message: 'Not found' });
+  if (project.readme?.publicId) {
+    await cloudinary.uploader.destroy(project.readme.publicId, { resource_type: 'raw' }).catch(() => {});
+  }
+  project.readme = undefined;
+  await project.save();
+  res.json({ success: true, message: 'README deleted' });
+};

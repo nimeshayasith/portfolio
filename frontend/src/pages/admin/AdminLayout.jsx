@@ -7,18 +7,20 @@ import {
   Briefcase,
   Award,
   Images,
+  BookOpen,
   LogOut,
   Terminal,
 } from 'lucide-react';
 import useAuthStore from '../../store/authStore';
 
 const MENU = [
-  { icon: LayoutDashboard, label: 'Dashboard', path: '/admin' },
-  { icon: FolderOpen, label: 'Projects', path: '/admin/projects' },
-  { icon: Tag, label: 'Categories', path: '/admin/categories' },
-  { icon: Briefcase, label: 'Experience', path: '/admin/experiences' },
-  { icon: Award, label: 'Certifications', path: '/admin/certifications' },
-  { icon: Images, label: 'Gallery', path: '/admin/gallery' },
+  { icon: LayoutDashboard, label: 'Dashboard',     path: '/admin' },
+  { icon: FolderOpen,      label: 'Projects',       path: '/admin/projects' },
+  { icon: Tag,             label: 'Categories',     path: '/admin/categories' },
+  { icon: Briefcase,       label: 'Experience',     path: '/admin/experiences' },
+  { icon: Award,           label: 'Certifications', path: '/admin/certifications' },
+  { icon: Images,          label: 'Gallery',        path: '/admin/gallery' },
+  { icon: BookOpen,        label: 'Library',        path: '/admin/library' },
 ];
 
 export default function AdminLayout() {

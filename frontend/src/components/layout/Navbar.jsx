@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { label: 'Projects',       href: '/projects',                             type: 'page' },
   { label: 'Experience',     href: '/experience',                           type: 'page' },
   { label: 'Certifications', href: '/certifications',                       type: 'page' },
-  { label: 'Gallery',        href: '/gallery',                              type: 'page' },
+  { label: 'Library',        href: '/library',                              type: 'page' },
   { label: 'Blog',           href: '/blogs',                                type: 'page' },
   { label: 'Contact',        href: '#contact',                              type: 'hash' },
 ];

@@ -26,6 +26,7 @@ app.use('/api/projects',       require('./routes/projects'));
 app.use('/api/experiences',    require('./routes/experiences'));
 app.use('/api/certifications', require('./routes/certifications'));
 app.use('/api/gallery',        require('./routes/gallery'));
+app.use('/api/library',        require('./routes/library'));
 app.use('/api/freelance',      require('./routes/freelance'));
 app.use('/api/medium',         require('./routes/medium'));
 

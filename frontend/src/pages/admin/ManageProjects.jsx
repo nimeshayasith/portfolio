@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Pencil, Trash2, X, Upload, Star, ImagePlus } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Upload, Star, ImagePlus, FileText } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import toast from 'react-hot-toast';
 import GlassCard from '../../components/ui/GlassCard';
@@ -22,6 +22,7 @@ export default function ManageProjects() {
   const [imagePreview, setImagePreview] = useState('');
   const [uploading, setUploading] = useState(false);
   const [uploadingScreenshot, setUploadingScreenshot] = useState(false);
+  const [uploadingReadme, setUploadingReadme] = useState(false);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
   const LIMIT = 10;
@@ -107,6 +108,29 @@ export default function ManageProjects() {
       setEditing(prev => ({ ...prev, screenshots: (prev.screenshots || []).filter(s => s._id !== screenshotId) }));
       toast.success('Screenshot removed');
     } catch { toast.error('Failed to remove screenshot'); }
+  };
+
+  const handleReadmeUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file || !editing) return;
+    setUploadingReadme(true);
+    try {
+      const fd = new FormData();
+      fd.append('readme', file);
+      const res = await projectsApi.uploadReadme(editing._id, fd);
+      setEditing(prev => ({ ...prev, readme: res.readme }));
+      toast.success('README uploaded');
+    } catch { toast.error('README upload failed'); }
+    finally { setUploadingReadme(false); e.target.value = ''; }
+  };
+
+  const handleDeleteReadme = async () => {
+    if (!editing) return;
+    try {
+      await projectsApi.deleteReadme(editing._id);
+      setEditing(prev => ({ ...prev, readme: null }));
+      toast.success('README removed');
+    } catch { toast.error('Failed to remove README'); }
   };
 
   const onSubmit = async (data) => {
@@ -374,6 +398,44 @@ export default function ManageProjects() {
                     </div>
                   ) : (
                     <p className="text-slate-600 text-sm text-center py-4">No screenshots yet. Add some to showcase your project.</p>
+                  )}
+                </div>
+              )}
+
+              {/* README.md Section — only shown when editing */}
+              {editing && (
+                <div className="mt-6 pt-6 border-t border-white/10">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-heading font-semibold text-white flex items-center gap-2">
+                      <FileText className="w-4 h-4 text-primary-400" /> README.md
+                    </h3>
+                    {!editing.readme?.url && (
+                      <label className="flex items-center gap-2 px-3 py-1.5 glass glass-hover rounded-lg text-slate-400 hover:text-white text-xs cursor-pointer">
+                        {uploadingReadme ? (
+                          <div className="w-3 h-3 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
+                        ) : (
+                          <FileText className="w-3.5 h-3.5" />
+                        )}
+                        {uploadingReadme ? 'Uploading...' : 'Upload README.md'}
+                        <input type="file" accept=".md" onChange={handleReadmeUpload} className="hidden" disabled={uploadingReadme} />
+                      </label>
+                    )}
+                  </div>
+
+                  {editing.readme?.url ? (
+                    <div className="flex items-center gap-3 px-4 py-3 rounded-xl" style={{ background: 'rgba(206,254,8,0.05)', border: '1px solid rgba(206,254,8,0.15)' }}>
+                      <FileText className="w-5 h-5 text-accent-400 flex-shrink-0" />
+                      <span className="text-slate-300 text-sm flex-1 truncate">{editing.readme.filename || 'README.md'}</span>
+                      <button
+                        onClick={handleDeleteReadme}
+                        className="w-6 h-6 bg-red-500/20 hover:bg-red-500 rounded-full flex items-center justify-center transition-colors flex-shrink-0 group"
+                        title="Remove README"
+                      >
+                        <X className="w-3 h-3 text-red-400 group-hover:text-white" />
+                      </button>
+                    </div>
+                  ) : (
+                    <p className="text-slate-600 text-sm text-center py-3">No README yet. Upload a .md file to add project documentation.</p>
                   )}
                 </div>
               )}

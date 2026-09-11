@@ -10,6 +10,7 @@ const ProjectSchema = new mongoose.Schema({
   githubUrl: { type: String },
   liveUrl: { type: String },
   screenshots: [{ url: String, publicId: String, caption: String }],
+  readme: { url: String, publicId: String, filename: String },
   challenges: { type: String },
   outcomes: { type: String },
   category: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', required: true },
